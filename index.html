@@ -52,8 +52,8 @@ dialog.c{margin:auto;border-radius:18px;width:92vw;max-width:400px}
 
 <dialog id="dg"><div class="sh"><button onclick="dg.close()">انصراف</button><b id="dt"></b><button onclick="sv()"><b>ذخیره</b></button></div><div class="bdy">
 <label>نوع</label><select id="ft" class="fc" onchange="sy()"></select>
-<div class="row2"><div><label>مبلغ (<span class="u"></span>)</label><input id="fa" class="fc" inputmode="numeric" oninput="nf(this);af();fu()"></div><div><label>تاریخ</label><input id="fd" class="fc" readonly onclick="dpo()"></div></div>
-<label id="lw">راننده / طرف حساب</label><select id="fs" class="fc" onchange="sy()"></select><input id="fw" class="fc" placeholder="نام" style="margin-top:6px">
+<div class="row2"><div><label>مبلغ (<span class="u"></span>)</label><input id="fa" class="fc" inputmode="numeric" oninput="nf(this);af();fu()"></div><div><label>تاریخ (انتخاب یا تایپ)</label><div style="display:flex;gap:6px"><input id="fd" class="fc" inputmode="numeric" placeholder="1405/09/11" style="min-width:0" onchange="fdn()"><button class="btn" style="padding:0 12px" onclick="dpo()">📅</button></div></div></div>
+<label id="lw">راننده / طرف حساب</label><input id="fw" class="fc" placeholder="بنویس یا از لیست انتخاب کن" autocomplete="off" oninput="dsg();fu()" onfocus="dsg()"><div class="lg" id="sg" hidden style="max-height:210px;overflow:auto;margin:6px 0 0"></div><div class="s" id="fwh" style="margin:4px"></div>
 <label>کارمزد (<span class="u"></span>)</label><input id="ff" class="fc" inputmode="numeric" oninput="nf(this);fk2()"><div class="s" id="fh" style="margin:4px"></div>
 <div id="rk"><div class="row2"><div><label>کیلومتر خودرو</label><input id="fk" class="fc" inputmode="numeric" oninput="nf(this);fu()"></div><div><label>شماره پیگیری</label><input id="fr" class="fc" inputmode="numeric"></div></div>
 <button class="btn btn-warning btn-block" style="margin-top:12px" onclick="ft2()">🧮 محاسبه‌گر مصرف سوخت (مبلغ از روی کیلومتر)</button>
@@ -92,8 +92,17 @@ function g2j(t){const p={};PF.formatToParts(t).forEach(x=>p[x.type]=+x.value);re
 function j2g(y,m,d){let t=Date.UTC(y+621,2,21,12)+((m-1)*30.4+d-1)*864e5;for(let i=0;i<40;i++){const[a,b,c]=g2j(new Date(t)),df=(a-y)*372+(b-m)*31+(c-d);if(!df)break;const dd=(a-y)*365+(b-m)*30.5+(c-d);t-=(Math.abs(dd)<1.5?Math.sign(df):Math.round(dd))*864e5}return new Date(t)}
 const mlen=(y,m)=>m<7?31:m<12?30:Math.round((j2g(y+1,1,1)-j2g(y,12,1))/864e5);
 function today(){const n=new Date(),[a,b,c]=g2j(Date.UTC(n.getFullYear(),n.getMonth(),n.getDate(),12));return a*10000+b*100+c}
+function pd(s){s=nd(s).trim();let y,m,d,x=s.match(/^(\d{4})\D+(\d{1,2})\D+(\d{1,2})$/);if(x){y=+x[1];m=+x[2];d=+x[3]}else if(/^\d{8}$/.test(s)){y=+s.slice(0,4);m=+s.slice(4,6);d=+s.slice(6)}else return 0;
+return y>=1300&&y<=1600&&m>=1&&m<=12&&d>=1&&d<=mlen(y,m)?y*1e4+m*100+d:0}
+function fdn(){const v=pd($('fd').value);if(v){$('fd').value=ds(v);fu(1)}else if($('fd').value.trim())msg('تاریخ نامعتبر است (مثل 1405/09/11)','wr')}
+let SG=[];
+function dsg(q0){const t=$('ft').value,q=nd($('fw').value).trim().toLowerCase(),all=t=='pay'?drvs():[...new Set(D.tx.map(e=>e.w).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'fa')),ex=all.some(n=>n.toLowerCase()==q);
+SG=all.filter(n=>!q||n.toLowerCase().includes(q)).slice(0,30);const show=!q0&&!ex&&SG.length&&!$('fw').hidden;$('sg').hidden=!show;
+$('sg').innerHTML=SG.map((n,i)=>`<div class="li" onclick="pk2(${i})">${esc(n)}</div>`).join('');
+$('fwh').textContent=!q?'':ex?'✓ از لیست انتخاب شد':(t=='pay'?'راننده‌ی جدید؛ هنگام ذخیره به لیست رانندگان اضافه می‌شود':'')}
+function pk2(i){$('fw').value=SG[i];dsg();fu()}
 let dpY,dpM,dpV;
-function dpo(){dpV=num($('fd').value);dpY=~~(dpV/1e4);dpM=~~(dpV/100)%100;dpr();dp.showModal()}
+function dpo(){dpV=pd($('fd').value)||today();dpY=~~(dpV/1e4);dpM=~~(dpV/100)%100;dpr();dp.showModal()}
 function dpm(n){let k=dpY*12+dpM-1+n;dpY=~~(k/12);dpM=k%12+1;dpr()}
 function dps(d){dpV=d;$('fd').value=ds(d);dp.close();fu(1)}
 function dpr(){$('dpt').textContent=MN[dpM-1]+' '+dpY;const w=(j2g(dpY,dpM,1).getUTCDay()+1)%7,L=mlen(dpY,dpM),T=today();let h='<tr>'+'ش ی د س چ پ ج'.split(' ').map((x,i)=>`<th class="${i==6?'fr':''}">${x}</th>`).join('')+'</tr><tr>';
@@ -118,35 +127,36 @@ function addD(){const n=(prompt('نام راننده:')||'').trim();if(n&&!drvs(
 function rmD(i){if(confirm('راننده «'+DLs[i].n+'» حذف شود؟')){D.drv=D.drv.filter(x=>x!=DLs[i].n);sv2();draw()}}
 function re(i){const o=DLs[i].n,n=(prompt('نام جدید (نام در همه‌ی تراکنش‌های این راننده عوض می‌شود؛ اگر با راننده‌ی دیگری یکی باشد ادغام می‌شوند):',o)||'').trim();if(!n||n==o)return;if(drvs().includes(n)&&!confirm('راننده‌ای با این نام هست؛ ادغام شوند؟'))return;
 D.tx.forEach(e=>{if(e.w==o)e.w=n});D.drv=[...new Set(D.drv.map(x=>x==o?n:x))];sv2();draw();msg('نام عوض شد.')}
-function fsl(sel){$('fs').innerHTML=drvs().map(n=>`<option>${esc(n)}</option>`).join('')+'<option value="__new">＋ راننده جدید…</option>';$('fs').value=sel}
-function sy(){const t=$('ft').value,p=t=='pay',nw=$('fs').value=='__new';$('rk').hidden=!p;$('rc').hidden=t!='chg';$('lw').textContent=t=='rec'?'پرداخت‌کننده':'راننده / طرف حساب';$('fs').hidden=!p;$('fw').hidden=p&&!nw;$('fa').inputMode=t.startsWith('adj')?'text':'numeric';af()}
+function sy(){const t=$('ft').value,p=t=='pay';$('rk').hidden=!p;$('rc').hidden=t!='chg';$('lw').textContent=t=='rec'?'پرداخت‌کننده':'راننده / طرف حساب';$('fw').hidden=t.startsWith('adj');dsg(1);$('fa').inputMode=t.startsWith('adj')?'text':'numeric';af()}
 function fe(t,a){return(t=='pay'||t=='xfer')&&a?11000+3500*Math.max(0,Math.floor(Math.abs(a)/1e7)-1):0}
 function af(force){const t=$('ft').value,a=frU(Math.abs(num($('fa').value))),v=fe(t,a);$('fh').textContent=(t=='pay'||t=='xfer')?(a?'کارمزد طبق جدول کارت‌به‌کارت: '+C(v)+' (قابل تغییر)':'با وارد کردن مبلغ، کارمزد خودکار محاسبه می‌شود'):'';if(fm&&!force)return;fm=0;fav=v;$('ff').value=F(v)}
 function fk2(){fm=frU(Math.abs(num($('ff').value)))!==fav?1:0}
 const rate=d=>(~~(d/100)%100)<=6?16:14;
-function pk(){let d=num($('fd').value)||today();for(const e of srt()){if(e.t!='pay'||!e.k||e.id==cur.id)continue;if(e.d<d||(e.d==d&&(!cur.id||e.id<cur.id)))return e.k}return 0}
+function pk(){let d=pd($('fd').value)||today();for(const e of srt()){if(e.t!='pay'||!e.k||e.id==cur.id)continue;if(e.d<d||(e.d==d&&(!cur.id||e.id<cur.id)))return e.k}return 0}
 function ft2(){const b=$('fcb');b.hidden=!b.hidden;if(b.hidden){FC=null;return}if(!$('cg1').value){const p=pk();if(p)$('cg1').value=p.toLocaleString('en-US')}if(!$('cgp').value)$('cgp').value=F(D.ppl||100000);if(!$('cga').value&&$('fa').value)$('cga').value=$('fa').value;cmf=0;fu(1)}
-function fu(dc){if($('fcb').hidden)return;if(dc&&!cmf)$('cgc').value=rate(num($('fd').value)||today());
+function fu(dc){if($('fcb').hidden)return;if(dc&&!cmf)$('cgc').value=rate(pd($('fd').value)||today());
 const k1=num($('cg1').value),k2=num($('fk').value),c=+nd($('cgc').value)||0,p=frU(num($('cgp').value)),f0=frU(num($('cgf').value)),a=frU(num($('cga').value)),o=(i,v)=>$(i).innerHTML=v;
 $('cg2').textContent=k2?k2.toLocaleString('en-US'):'—';FC=null;$('cgw').hidden=true;o('cgd','—');
 if(!(k1>0&&k2>0)){['cgk','cgl','cgh','cgt'].forEach(i=>o(i,'—'));return}
 if(k2<k1){o('cgk','<span class="neg">کیلومتر آخر کمتر از اولیه</span>');['cgl','cgh','cgt'].forEach(i=>o(i,'—'));return}
 const km=k2-k1,l=km*c/100,h=Math.round(l*p);FC={k1,k2,km,c,p,l,h,t:f0+h,act:a};FC.def=a>0&&a>FC.t?a-FC.t:0;
 o('cgd',a>0?sg(a-FC.t)+' '+(U=='T'?'تومان':'ریال'):'—');o('cgk',km.toLocaleString('en-US'));o('cgl',String(Math.round(l*100)/100));o('cgh',C(h));o('cgt',sg(f0+h));
-if(FC.def){const nm=($('fs').value=='__new'?$('fw').value:$('fs').value).trim(),pv=D.tx.filter(e=>e.t=='short'&&e.w==nm).reduce((s,e)=>s+e.a,0);
+if(FC.def){const nm=$('fw').value.trim(),pv=D.tx.filter(e=>e.t=='short'&&e.w==nm).reduce((s,e)=>s+e.a,0);
 $('cgwt').innerHTML='⚠ محاسبه‌گر <b>'+C(FC.t)+'</b> حساب کرد ولی مبلغ واقعی <b>'+C(FC.act)+'</b> است؛ یعنی بیش از مصرف استاندارد ('+c+' لیتر/۱۰۰km) سوخت سوخته'+(p>0?' (حدود <b>'+Math.round(FC.def/p*10)/10+'</b> لیتر اضافه)':'')+'. کسری: <b>'+C(FC.def)+'</b>'+(pv?' | کسری‌های قبلی این راننده: <b>'+C(pv)+'</b>':'')+'. هنگام ذخیره به‌عنوان «کسری سوخت» ثبت می‌شود.';$('cgw').hidden=false}}
 function fap(){fu();if(!FC){msg('کیلومتر اولیه و کیلومتر آخر را درست وارد کن.','wr');return}if(FC.t<=0){msg('جمع محاسبه‌شده صفر یا منفی است.','wr');return}
 $('fa').value=F(FC.t);af();if(!$('fn').value.trim())$('fn').value='محاسبه سوخت: '+FC.k1+' تا '+FC.k2+' ('+FC.km+' km) × '+FC.c+' ل/۱۰۰km';D.ppl=FC.p;sv2();
 msg(FC.def?'مبلغ درج شد؛ علت مصرف اضافه را بنویس.':'مبلغ درج شد؛ هنوز ذخیره نشده.',FC.def?'wr':'')}
 function op(id){cur=id?{...D.tx.find(e=>e.id==id)}:{id:0,t:'pay',d:today(),a:0,f:0,w:'',k:0,r:'',n:'',done:0};fm=id?1:0;fav=0;cmf=0;FC=null;
 $('ft').innerHTML=Object.keys(TT).map(t=>`<option value="${t}">${TT[t]}</option>`).join('');$('ft').value=cur.t;$('dt').textContent=id?'ویرایش':'تراکنش جدید';$('fd').value=ds(cur.d);
-const ok=drvs().includes(cur.w);fsl(ok?cur.w:(cur.w?'__new':(drvs()[0]||'__new')));$('fw').value=cur.t=='pay'&&ok?'':cur.w;$('fa').value=cur.a?cur.a<0?'-'+F(-cur.a):F(cur.a):'';$('ff').value=F(cur.f);$('fk').value=cur.k?cur.k.toLocaleString('en-US'):'';
-$('fr').value=cur.r||'';$('fn').value=cur.n||'';$('fc').checked=!!cur.done;$('fx').hidden=!id;['cg1','cgf','cgp','cgc','cga','cgr'].forEach(i=>$(i).value='');$('fcb').hidden=true;sy();if(!id)af(1);dg.showModal()}
-function sv(){fu();const t=$('ft').value,adj=t.startsWith('adj');let a=frU(num($('fa').value));if(!adj)a=Math.abs(a);const d=num($('fd').value),p=t=='pay',w=(p&&$('fs').value!='__new'?$('fs').value:$('fw').value).trim(),r=nd($('fr').value).trim();
+$('fw').value=cur.w||'';$('fa').value=cur.a?cur.a<0?'-'+F(-cur.a):F(cur.a):'';$('ff').value=F(cur.f);$('fk').value=cur.k?cur.k.toLocaleString('en-US'):'';
+$('fr').value=cur.r||'';$('fn').value=cur.n||'';$('fc').checked=!!cur.done;$('fx').hidden=!id;['cg1','cgf','cgp','cgc','cga','cgr'].forEach(i=>$(i).value='');$('fcb').hidden=true;sy();if(!id)af(1);dg.showModal();document.activeElement&&document.activeElement.blur()}
+function sv(){fu();const t=$('ft').value,adj=t.startsWith('adj');let a=frU(num($('fa').value));if(!adj)a=Math.abs(a);const d=pd($('fd').value),p=t=='pay',w=$('fw').value.trim(),r=nd($('fr').value).trim();
+if(!d){msg('تاریخ نامعتبر است (مثل 1405/09/11).','wr');return}
 if(!a&&t!='xfer'){msg('مبلغ را وارد کن.','wr');return}if(p&&!w){msg('راننده را مشخص کن.','wr');return}
 if(r&&p&&D.tx.some(e=>e.r==r&&e.id!=cur.id)&&!confirm('این شماره پیگیری قبلاً ثبت شده. ادامه؟'))return;
 const sf=p&&!cur.id&&FC&&FC.def>0?FC:null;let rs='';if(sf){rs=$('cgr').value.trim();if(!rs){msg('علت مصرف اضافه را بنویس.','wr');$('cgr').focus();return}}
 const o={id:cur.id||(Math.max(0,...D.tx.map(e=>e.id))+1),t,a,f:frU(Math.abs(num($('ff').value))),d,w,k:p?num($('fk').value):0,r,n:$('fn').value.trim(),done:t=='chg'&&$('fc').checked?1:0};
+if(p&&w&&!drvs().includes(w))D.drv.push(w);
 const i=D.tx.findIndex(e=>e.id==o.id);i<0?D.tx.push(o):D.tx[i]=o;
 if(sf)D.tx.push({id:o.id+1,t:'short',d,a:sf.def,f:0,w,k:0,r:'',n:'کسری سوخت: '+rs+' (محاسبه '+C(sf.t)+' / واقعی '+C(sf.act)+')',done:0});
 sv2();dg.close();draw();msg(sf?'ذخیره شد؛ کسری سوخت هم ثبت شد.':'ذخیره شد.')}
