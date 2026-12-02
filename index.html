@@ -41,7 +41,10 @@ dialog.c{margin:auto;border-radius:18px;width:92vw;max-width:400px}
 <div class="g2"><div class="kc"><small>مانده کارت ۳۴۴ (منتقل‌نشده)</small><b id="bc"></b></div><div class="kc"><small>جمع کل</b></small><b id="bs"></b></div></div>
 <input id="q" class="fc" placeholder="🔍 جستجو (نام، توضیح، پیگیری، تاریخ)" oninput="lim=20;draw()">
 <div class="chips" id="ch"></div><div class="s" id="cnt" style="margin:0 4px 4px"></div><div class="lg" id="L"></div><div id="more"></div></section>
-<section id="v2" hidden><button class="btn btn-primary btn-block" onclick="addD()">＋ راننده جدید</button><div class="lg" id="DL"></div></section>
+<section id="v2" hidden><input id="dq" class="fc" placeholder="🔍 جستجوی راننده (نام یا فامیل)" oninput="draw()">
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:8px"><button class="btn btn-primary btn-sm" onclick="addD()">＋ راننده</button><button class="btn btn-sm" id="mb" onclick="mgt()">☑︎ ادغام</button><button class="btn btn-sm" onclick="sgo()">🔍 مشابه‌ها</button></div>
+<button class="btn btn-warning btn-block" id="mgb" hidden style="margin-top:8px" onclick="mgo()"></button>
+<div class="lg" id="DL"></div><div id="HD"></div></section>
 <section id="v3" hidden>
 <div class="lg"><div class="li" onclick="rcd()"><span>⚖ تطبیق با موجودی واقعی بانک</span><span class="s">›</span></div><div class="li" onclick="csv()"><span>📊 خروجی اکسل (CSV)</span><span class="s">›</span></div></div>
 <div class="lg"><div class="li" onclick="ex()"><span>⬇︎ پشتیبان‌گیری (JSON)</span><span class="s">›</span></div><div class="li" onclick="im.click()"><span>⬆︎ بازیابی از پشتیبان</span><span class="s">›</span></div><div class="li" onclick="lock()"><span>🔒 رمز برنامه</span><span class="s" id="lks"></span></div></div>
@@ -75,6 +78,8 @@ dialog.c{margin:auto;border-radius:18px;width:92vw;max-width:400px}
 <dialog id="rc2"><div class="sh"><button onclick="rc2.close()">انصراف</button><b>تطبیق با بانک</b><button onclick="rcs()"><b>ثبت</b></button></div><div class="bdy"><div class="note">موجودی واقعی را وارد کن؛ اختلاف به‌صورت ردیف «تطبیق» ثبت می‌شود. خالی = بدون تغییر.</div>
 <label>موجودی واقعی حساب ملی (برنامه: <span id="cm"></span>)</label><input id="rm" class="fc" inputmode="numeric" oninput="nf(this);rdf()">
 <label>مانده واقعی کارت ۳۴۴ (برنامه: <span id="cc"></span>)</label><input id="rk2" class="fc" inputmode="numeric" oninput="nf(this);rdf()"><p class="s" id="rdt"></p></div></dialog>
+<dialog id="mg"><div class="sh"><button onclick="mg.close()">انصراف</button><b>ادغام رانندگان</b><button onclick="mgs()"><b>ادغام</b></button></div><div class="bdy"><div class="note">همه‌ی تراکنش‌های این رانندگان به یک نام منتقل می‌شود؛ هیچ مبلغی پاک نمی‌شود.</div><div class="lg" id="mgl"></div><label>یا نام جدید (اختیاری)</label><input id="mgn" class="fc" placeholder="مثلاً: علی مرادی"></div></dialog>
+<dialog id="sgd"><div class="sh"><button onclick="sgd.close()">بستن</button><b>نام‌های مشابه</b><span></span></div><div class="bdy"><div class="s">روی هر گروه بزن تا برای ادغام انتخاب شود.</div><div class="lg" id="sgl"></div></div></dialog>
 <script>
 const TT={pay:'پرداخت به راننده',chg:'شارژ کارت (شرکت)',xfer:'انتقال کارت ← ملی',rec:'دریافتی',adjM:'تطبیق حساب ملی',adjC:'تطبیق کارت',short:'کسری سوخت'},$=i=>document.getElementById(i);
 const MN='فروردین اردیبهشت خرداد تیر مرداد شهریور مهر آبان آذر دی بهمن اسفند'.split(' '),FL=[['all','همه'],['pay','پرداخت'],['chg','شارژ'],['xfer','انتقال'],['rec','دریافتی'],['short','کسری'],['adj','تطبیق']];
@@ -96,7 +101,7 @@ function pd(s){s=nd(s).trim();let y,m,d,x=s.match(/^(\d{4})\D+(\d{1,2})\D+(\d{1,
 return y>=1300&&y<=1600&&m>=1&&m<=12&&d>=1&&d<=mlen(y,m)?y*1e4+m*100+d:0}
 function fdn(){const v=pd($('fd').value);if(v){$('fd').value=ds(v);fu(1)}else if($('fd').value.trim())msg('تاریخ نامعتبر است (مثل 1405/09/11)','wr')}
 let SG=[];
-function dsg(q0){const t=$('ft').value,q=nd($('fw').value).trim().toLowerCase(),all=t=='pay'?drvs():[...new Set(D.tx.map(e=>e.w).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'fa')),ex=all.some(n=>n.toLowerCase()==q);
+function dsg(q0){const t=$('ft').value,q=nd($('fw').value).trim().toLowerCase(),all=t=='pay'?drvs():[...new Set(D.tx.map(e=>e.w).filter(n=>n&&!hdn().includes(n)))].sort((a,b)=>a.localeCompare(b,'fa')),ex=all.some(n=>n.toLowerCase()==q);
 SG=all.filter(n=>!q||n.toLowerCase().includes(q)).slice(0,30);const show=!q0&&!ex&&SG.length&&!$('fw').hidden;$('sg').hidden=!show;
 $('sg').innerHTML=SG.map((n,i)=>`<div class="li" onclick="pk2(${i})">${esc(n)}</div>`).join('');
 $('fwh').textContent=!q?'':ex?'✓ از لیست انتخاب شد':(t=='pay'?'راننده‌ی جدید؛ هنگام ذخیره به لیست رانندگان اضافه می‌شود':'')}
@@ -109,7 +114,9 @@ function dpr(){$('dpt').textContent=MN[dpM-1]+' '+dpY;const w=(j2g(dpY,dpM,1).ge
 for(let i=0;i<w;i++)h+='<td></td>';for(let d=1;d<=L;d++){const v=dpY*1e4+dpM*100+d,c=((w+d-1)%7==6?'fr ':'')+(v==T?'td ':'')+(v==dpV?'sl':'');h+=`<td class="${c}"><span class="${c}" onclick="dps(${v})">${d}</span></td>`;if((w+d)%7==0&&d<L)h+='</tr><tr>'}$('cal').innerHTML=h+'</tr>'}
 function eff(e){const a=e.a||0,f=e.f||0;switch(e.t){case'adjM':return[a,0];case'adjC':return[0,a];case'pay':return[-(a+f),0];case'rec':return[a-f,0];case'chg':return e.done?[a-f,0]:[0,a];case'xfer':return[a-f,-a]}return[0,0]}
 const bal=()=>D.tx.reduce((s,e)=>{const x=eff(e);return[s[0]+x[0],s[1]+x[1]]},[0,0]),srt=()=>[...D.tx].sort((x,y)=>y.d-x.d||y.id-x.id);
-const drvs=()=>[...new Set([...D.drv,...D.tx.filter(e=>e.t=='pay'&&e.w).map(e=>e.w)])].sort((a,b)=>a.localeCompare(b,'fa'));
+const hdn=()=>D.hid||[],drvs=()=>[...new Set([...D.drv,...D.tx.filter(e=>e.t=='pay'&&e.w).map(e=>e.w)])].filter(n=>!hdn().includes(n)).sort((a,b)=>a.localeCompare(b,'fa'));
+const nz=s=>nd(s).replace(/[يى]/g,'ی').replace(/ك/g,'ک').replace(/[\u064B-\u065F]/g,'').replace(/[\u200c\u200f\s]+/g,' ').trim().toLowerCase();
+let mgm=0,msel=new Set(),hv=0,HN=[];
 const sg=n=>`<span class="${n<0?'neg':''}">${C(n)}</span>`;
 function tab(n){['v1','v2','v3'].forEach((v,i)=>{$(v).hidden=i+1!=n;$('t'+(i+1)).className=n==i+1?'on':''});$('add').style.display=n==1?'':'none';$('ttl').textContent=['تراکنش‌ها','رانندگان','ابزارها'][n-1];scrollTo(0,0)}
 function su(u){U=u;sv2();draw()}
@@ -119,12 +126,26 @@ $('ch').innerHTML=FL.map(f=>`<button class="${flt==f[0]?'on':''}" onclick="flt='
 L.slice(0,lim).forEach(e=>{const x=eff(e);h+=`<div class="li r" onclick="op(${e.id})"><div style="flex:1"><div class="t"><span class="s">${ds(e.d)}</span><span class="bd ${e.t}">${TT[e.t]}${e.t=='chg'&&!e.done?' (منتقل‌نشده)':''}</span></div><div class="a">${e.t.startsWith('adj')?'':C(e.a)}</div><div>${esc(e.w)}</div><div class="s">ملی: <span class="${x[0]<0?'neg':x[0]>0?'pos':''}">${C(x[0])}</span> | کارت: <span class="${x[1]<0?'neg':x[1]>0?'pos':''}">${C(x[1])}</span>${e.f?' | کارمزد: '+C(e.f):''}${e.k?' | km: '+e.k.toLocaleString('en-US'):''}</div>${e.n||e.r?`<div class="s">${esc(e.n)}${e.r?' #'+esc(e.r):''}</div>`:''}</div></div>`});
 $('L').innerHTML=h||'<div class="li s">تراکنشی نیست. با ＋ ثبت کن.</div>';$('more').innerHTML=L.length>lim?`<button class="btn btn-primary btn-block" onclick="lim+=20;draw()">▼ ${L.length-lim} تراکنش دیگر</button>`:'';
 document.querySelectorAll('.u').forEach(u=>u.textContent=U=='T'?'تومان':'ریال');
-DLs=drvs().map(n=>{const p=D.tx.filter(e=>e.t=='pay'&&e.w==n);return{n,c:p.length,s:p.reduce((a,e)=>a+e.a,0),l:Math.max(0,...p.map(e=>e.d))}}).sort((a,b)=>b.s-a.s);
-$('DL').innerHTML=DLs.map((d,i)=>`<div class="li" onclick="gd(${i})"><div><b>${esc(d.n)}</b><div class="s">${d.c} پرداخت${d.l?' — آخرین: '+ds(d.l):''}</div><div class="a" style="font-weight:700;direction:ltr;text-align:right">${C(d.s)}</div></div><div><button class="btn btn-sm" onclick="event.stopPropagation();re(${i})">✎ نام</button>${d.c?'':` <button class="btn btn-sm btn-danger" onclick="event.stopPropagation();rmD(${i})">✕</button>`}</div></div>`).join('')||'<div class="li s">هنوز راننده‌ای نیست.</div>';
+const dq=nz($('dq').value),st=n=>{const p=D.tx.filter(e=>e.t=='pay'&&e.w==n);return{n,c:p.length,s:p.reduce((a,e)=>a+e.a,0),l:Math.max(0,...p.map(e=>e.d))}};
+DLs=drvs().filter(n=>!dq||nz(n).includes(dq)).map(st).sort((a,b)=>b.s-a.s);
+$('DL').innerHTML=DLs.map((d,i)=>`<div class="li" onclick="${mgm?'tg':'gd'}(${i})">${mgm?`<input type="checkbox" style="width:22px;height:22px" ${msel.has(d.n)?'checked':''}>`:''}<div style="flex:1"><b>${esc(d.n)}</b><div class="s">${d.c} پرداخت${d.l?' — آخرین: '+ds(d.l):''}</div><div style="font-weight:700;direction:ltr;text-align:right">${C(d.s)}</div></div>${mgm?'':`<div><button class="btn btn-sm" onclick="event.stopPropagation();re(${i})">✎ نام</button> <button class="btn btn-sm btn-danger" onclick="event.stopPropagation();rmD(${i})">🗑</button></div>`}</div>`).join('')||'<div class="li s">راننده‌ای پیدا نشد.</div>';
+$('mb').textContent=mgm?'✕ پایان':'☑︎ ادغام';$('mgb').hidden=!mgm;$('mgb').textContent='ادغام '+msel.size+' راننده انتخاب‌شده';
+HN=hdn().filter(n=>D.tx.some(e=>e.w==n)||true);$('HD').innerHTML=HN.length?`<div class="s" style="padding:10px 4px" onclick="hv=!hv;draw()">🙈 رانندگان مخفی‌شده (${HN.length}) ${hv?'▲':'▼'}</div>`+(hv?`<div class="lg">${HN.map((n,i)=>`<div class="li"><div><b>${esc(n)}</b><div class="s">${D.tx.filter(e=>e.w==n).length} تراکنش (حفظ‌شده)</div></div><button class="btn btn-sm" onclick="unh(${i})">↺ بازگردانی</button></div>`).join('')}</div>`:''):'';
 $('inf').innerHTML=`نسخه ۱۳ • ${D.tx.length} تراکنش • داده‌ها فقط در حافظه‌ی همین گوشی است.<br>گاهی «پشتیبان‌گیری» کنید.`;$('lks').textContent=localStorage.getItem('f344lk')?'روشن':'خاموش'}
 function gd(i){$('q').value=DLs[i].n;flt='pay';tab(1);draw()}
 function addD(){const n=(prompt('نام راننده:')||'').trim();if(n&&!drvs().includes(n)){D.drv.push(n);sv2();draw()}}
-function rmD(i){if(confirm('راننده «'+DLs[i].n+'» حذف شود؟')){D.drv=D.drv.filter(x=>x!=DLs[i].n);sv2();draw()}}
+function rmD(i){const d=DLs[i];if(!confirm('«'+d.n+'» از لیست رانندگان حذف شود؟\n'+d.c+' پرداخت و همه‌ی تراکنش‌ها و مبالغ دست‌نخورده می‌مانند و در مانده‌ها حساب می‌شوند. هر وقت خواستی از «مخفی‌شده‌ها» برمی‌گردد.'))return;D.hid=[...new Set([...hdn(),d.n])];D.drv=D.drv.filter(x=>x!=d.n);sv2();draw();msg('از لیست حذف شد؛ تراکنش‌ها حفظ شدند.')}
+function unh(i){D.hid=hdn().filter(x=>x!=HN[i]);sv2();draw()}
+function tg(i){const n=DLs[i].n;msel.has(n)?msel.delete(n):msel.add(n);draw()}
+function mgt(){mgm=!mgm;msel=new Set();draw()}
+function mgo(){if(msel.size<2){msg('حداقل دو راننده انتخاب کن.','wr');return}const st=[...msel].map(n=>({n,c:D.tx.filter(e=>e.w==n).length})).sort((a,b)=>b.c-a.c);
+$('mgl').innerHTML=st.map((d,i)=>`<label class="li" style="margin:0;color:var(--tx);font-size:16px"><span><input type="radio" name="mt" value="${i}" ${i?'':'checked'} style="width:20px;height:20px;vertical-align:middle"> ${esc(d.n)}</span><span class="s">${d.c} تراکنش</span></label>`).join('');$('mgn').value='';mg.MT=st.map(d=>d.n);mg.showModal()}
+function mgs(){const L=mg.MT,t=$('mgn').value.trim()||L[+document.querySelector('input[name=mt]:checked').value],n=D.tx.filter(e=>L.includes(e.w)).length;
+if(!confirm(L.length+' نام ('+n+' تراکنش) با نام «'+t+'» ادغام شود؟'))return;D.tx.forEach(e=>{if(L.includes(e.w))e.w=t});D.drv=[...new Set(D.drv.map(x=>L.includes(x)?t:x))];D.hid=hdn().filter(x=>!L.includes(x));mgm=0;msel=new Set();sv2();mg.close();draw();msg('ادغام شد؛ هیچ تراکنشی پاک نشد.')}
+function sgo(){const M={};drvs().forEach(n=>{const t=nz(n).split(' ').filter(Boolean),l=t[t.length-1],f=t[0];if(l&&l.length>=3)(M['فامیل مشترک: '+l]=M['فامیل مشترک: '+l]||new Set()).add(n);if(t.length>1&&f.length>=3)(M['نام کوچک مشترک: '+f]=M['نام کوچک مشترک: '+f]||new Set()).add(n)});
+const seen=new Set();sgd.G=Object.entries(M).filter(([k,v])=>v.size>1).map(([k,v])=>[k,[...v]]).filter(([k,v])=>{const key=v.sort().join('|');if(seen.has(key))return 0;seen.add(key);return 1}).sort((a,b)=>b[1].length-a[1].length).slice(0,25);
+$('sgl').innerHTML=sgd.G.map(([k,v],i)=>`<div class="li" onclick="sgp(${i})"><div><b>${esc(k)}</b><div class="s">${v.map(esc).join('، ')}</div></div><span class="s">›</span></div>`).join('')||'<div class="li s">نام مشابهی پیدا نشد.</div>';sgd.showModal()}
+function sgp(i){msel=new Set(sgd.G[i][1]);mgm=1;sgd.close();draw();mgo()}
 function re(i){const o=DLs[i].n,n=(prompt('نام جدید (نام در همه‌ی تراکنش‌های این راننده عوض می‌شود؛ اگر با راننده‌ی دیگری یکی باشد ادغام می‌شوند):',o)||'').trim();if(!n||n==o)return;if(drvs().includes(n)&&!confirm('راننده‌ای با این نام هست؛ ادغام شوند؟'))return;
 D.tx.forEach(e=>{if(e.w==o)e.w=n});D.drv=[...new Set(D.drv.map(x=>x==o?n:x))];sv2();draw();msg('نام عوض شد.')}
 function sy(){const t=$('ft').value,p=t=='pay';$('rk').hidden=!p;$('rc').hidden=t!='chg';$('lw').textContent=t=='rec'?'پرداخت‌کننده':'راننده / طرف حساب';$('fw').hidden=t.startsWith('adj');dsg(1);$('fa').inputMode=t.startsWith('adj')?'text':'numeric';af()}
@@ -156,7 +177,7 @@ if(!a&&t!='xfer'){msg('مبلغ را وارد کن.','wr');return}if(p&&!w){msg(
 if(r&&p&&D.tx.some(e=>e.r==r&&e.id!=cur.id)&&!confirm('این شماره پیگیری قبلاً ثبت شده. ادامه؟'))return;
 const sf=p&&!cur.id&&FC&&FC.def>0?FC:null;let rs='';if(sf){rs=$('cgr').value.trim();if(!rs){msg('علت مصرف اضافه را بنویس.','wr');$('cgr').focus();return}}
 const o={id:cur.id||(Math.max(0,...D.tx.map(e=>e.id))+1),t,a,f:frU(Math.abs(num($('ff').value))),d,w,k:p?num($('fk').value):0,r,n:$('fn').value.trim(),done:t=='chg'&&$('fc').checked?1:0};
-if(p&&w&&!drvs().includes(w))D.drv.push(w);
+if(p&&w&&!drvs().includes(w)){D.drv.push(w);D.hid=hdn().filter(x=>x!=w)}
 const i=D.tx.findIndex(e=>e.id==o.id);i<0?D.tx.push(o):D.tx[i]=o;
 if(sf)D.tx.push({id:o.id+1,t:'short',d,a:sf.def,f:0,w,k:0,r:'',n:'کسری سوخت: '+rs+' (محاسبه '+C(sf.t)+' / واقعی '+C(sf.act)+')',done:0});
 sv2();dg.close();draw();msg(sf?'ذخیره شد؛ کسری سوخت هم ثبت شد.':'ذخیره شد.')}
@@ -165,11 +186,11 @@ function rcd(){const[m,c]=bal();$('cm').textContent=C(m);$('cc').textContent=C(c
 function rdf(){const[m,c]=bal(),o=[];if($('rm').value)o.push('اختلاف ملی: '+C(frU(num($('rm').value))-m));if($('rk2').value)o.push('اختلاف کارت: '+C(frU(num($('rk2').value))-c));$('rdt').textContent=o.join(' | ')}
 function rcs(){const[m,c]=bal();let id=Math.max(0,...D.tx.map(e=>e.id));[[$('rm'),m,'adjM'],[$('rk2'),c,'adjC']].forEach(([el,cu,t])=>{if(!el.value)return;const df=frU(num(el.value))-cu;if(df)D.tx.push({id:++id,d:today(),t,a:df,f:0,w:'',k:0,r:'',n:'تطبیق با موجودی واقعی',done:0})});sv2();rc2.close();draw();msg('تطبیق ثبت شد.')}
 function share(b,name,type){const f=new File([b],name,{type});if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f]}).catch(()=>{});else{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;a.click()}}
-function ex(){share(new Blob([JSON.stringify({app:'fuel344',unit:U,ppl:D.ppl,tx:D.tx,drv:D.drv})]),'fuel344-backup-'+today()+'.json','application/json')}
+function ex(){share(new Blob([JSON.stringify({app:'fuel344',unit:U,ppl:D.ppl,tx:D.tx,drv:D.drv,hid:D.hid||[]})]),'fuel344-backup-'+today()+'.json','application/json')}
 function csv(){const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"',L=[['ردیف','تاریخ','نوع','طرف حساب','مبلغ','کارمزد','اثر روی ملی','اثر روی کارت','کیلومتر','پیگیری','توضیح']];
 [...D.tx].sort((x,y)=>x.d-y.d||x.id-y.id).forEach(e=>{const x=eff(e);L.push([e.id,ds(e.d),TT[e.t]+(e.t=='chg'&&!e.done?' (منتقل‌نشده)':''),e.w,toU(e.a),toU(e.f),toU(x[0]),toU(x[1]),e.k||'',e.r,e.n])});
 share(new Blob(['\ufeff'+L.map(r=>r.map(q).join(',')).join('\r\n')],{type:'text/csv'}),'fuel344-'+today()+'.csv','text/csv')}
-function ld(i){const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result);if(!Array.isArray(j.tx))throw 0;if(!confirm(j.tx.length+' تراکنش جایگزین داده‌های فعلی شود؟'))return;D={tx:j.tx,drv:j.drv||[],ppl:j.ppl,unit:j.unit||U};U=D.unit;sv2();draw();tab(1);msg('بازیابی شد.')}catch(e){msg('فایل معتبر نیست.','er')}i.value=''};r.readAsText(i.files[0])}
+function ld(i){const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result);if(!Array.isArray(j.tx))throw 0;if(!confirm(j.tx.length+' تراکنش جایگزین داده‌های فعلی شود؟'))return;D={tx:j.tx,drv:j.drv||[],hid:j.hid||[],ppl:j.ppl,unit:j.unit||U};U=D.unit;sv2();draw();tab(1);msg('بازیابی شد.')}catch(e){msg('فایل معتبر نیست.','er')}i.value=''};r.readAsText(i.files[0])}
 async function hs(p){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('f344'+p));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
 async function lock(){const p=prompt(localStorage.getItem('f344lk')?'رمز جدید (خالی = حذف رمز):':'رمز عددی برنامه را تعیین کن:');if(p===null)return;if(!p){localStorage.removeItem('f344lk');draw();msg('رمز حذف شد.');return}localStorage.setItem('f344lk',await hs(nd(p)));draw();msg('رمز فعال شد.')}
 async function unl(){if(await hs(nd($('lp').value))==localStorage.getItem('f344lk')){$('lk').hidden=true;$('lp').value='';$('le').textContent=''}else $('le').textContent='رمز اشتباه است'}
