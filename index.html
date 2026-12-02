@@ -1,73 +1,91 @@
 <!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="سوخت ۳۴۴"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#0a2540"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-title" content="سوخت ۳۴۴"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#f2f2f7"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png">
 <title>حساب سوخت ۳۴۴</title><style>
-:root{--bg:#eef1f6;--cd:#fff;--tx:#212529;--mu:#6c757d;--bd:#dee2e6;--pr:#0d6efd}
-@media(prefers-color-scheme:dark){:root{--bg:#10151c;--cd:#1b222c;--tx:#e8edf3;--mu:#97a3b2;--bd:#2c3644}}
-*{box-sizing:border-box}html,body{margin:0}body{font:16px -apple-system,Tahoma,sans-serif;background:var(--bg);color:var(--tx);padding:env(safe-area-inset-top) 0 90px}
-header{background:linear-gradient(135deg,#0a2540,#0d6efd);color:#fff;padding:14px 16px 14px;display:flex;justify-content:space-between;align-items:center}
-header b{font-size:17px}header button{background:rgba(255,255,255,.2);color:#fff;border:0;border-radius:8px;padding:6px 12px;font-size:14px}
-.k{display:flex;gap:8px;padding:10px 12px}.k div{flex:1;background:var(--cd);border:1px solid var(--bd);border-radius:12px;padding:10px}
-.k small{color:var(--mu);font-size:12px;display:block}.k b{font-size:19px;direction:ltr;display:block;text-align:right}.neg{color:#dc3545}
-select,input,textarea{font:16px inherit;width:100%;padding:10px;border:1px solid var(--bd);border-radius:8px;background:var(--cd);color:var(--tx)}
-#f{margin:0 12px 6px;width:calc(100% - 24px)}
-.r{background:var(--cd);border:1px solid var(--bd);border-radius:12px;margin:6px 12px;padding:10px 12px}
-.r .t{display:flex;justify-content:space-between;font-size:13px;color:var(--mu)}.r .a{font-size:18px;font-weight:bold;direction:ltr;text-align:right;margin:2px 0}
-.r .e{font-size:12px;color:var(--mu)}.c{display:inline-block;padding:1px 9px;border-radius:10px;font-size:12px;background:#cfe2ff;color:#084298}
-.pay{background:#ffe5d0;color:#984c0c}.rec{background:#d1e7dd;color:#0f5132}.xfer{background:#cff4fc;color:#055160}.adjM,.adjC{background:#e9ecef;color:#495057}
-#add{position:fixed;left:18px;bottom:calc(18px + env(safe-area-inset-bottom));width:60px;height:60px;border-radius:30px;border:0;background:var(--pr);color:#fff;font-size:32px;box-shadow:0 4px 14px rgba(0,0,0,.35)}
-dialog{border:0;border-radius:16px;padding:16px;width:min(94vw,460px);background:var(--cd);color:var(--tx)}dialog::backdrop{background:rgba(0,0,0,.5)}
-label{display:block;font-size:13px;color:var(--mu);margin:10px 0 3px}.bt{display:flex;gap:8px;margin-top:14px}.bt button{flex:1;padding:12px;border-radius:10px;border:1px solid var(--bd);background:var(--cd);color:var(--tx);font-size:16px}
-.bt .p{background:var(--pr);color:#fff;border-color:var(--pr)}.bt .d{color:#dc3545}.h{font-size:12px;color:var(--mu)}
-.tabs{display:flex;background:var(--cd);border-bottom:1px solid var(--bd);position:sticky;top:0;z-index:5}.tabs button{flex:1;padding:12px;border:0;background:none;color:var(--mu);font-size:15px;border-bottom:3px solid transparent}.tabs .on{color:var(--pr);border-color:var(--pr);font-weight:bold}
-.sr{display:flex;gap:6px;margin:0 12px 6px}.sr input{flex:1}.sr select{flex:1}.dp input{background:var(--cd)}
-.cal{width:100%;border-collapse:collapse;margin-top:8px;table-layout:fixed}.cal td,.cal th{text-align:center;padding:0;height:42px;font-size:16px}.cal th{font-size:12px;color:var(--mu);height:28px}
-.cal td span{display:inline-block;width:36px;height:36px;line-height:36px;border-radius:9px}.cal .fr{color:#e0763a}.cal .sl{background:var(--pr);color:#fff}.cal .td span{border:2px solid var(--pr);line-height:32px}
-.ch{display:flex;justify-content:space-between;align-items:center;gap:4px}.ch button{border:0;background:var(--bg);color:var(--tx);border-radius:8px;padding:8px 12px;font-size:16px}
-.ab{margin:8px 12px}.ab button{width:100%;padding:12px;border-radius:10px;border:0;background:var(--pr);color:#fff;font-size:16px}
+:root{--bg:#f2f2f7;--cd:#fff;--tx:#1c1c1e;--mu:#8e8e93;--bd:#e5e5ea;--pr:#0d6efd;--ok:#198754;--wa:#fd7e14;--da:#dc3545;--in:#0dcaf0;--fl:rgba(120,120,128,.12);--bl:rgba(249,249,249,.86)}
+@media(prefers-color-scheme:dark){:root{--bg:#000;--cd:#1c1c1e;--tx:#f2f2f7;--mu:#98989f;--bd:#38383a;--fl:rgba(120,120,128,.28);--bl:rgba(22,22,24,.86)}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0}
+body{font:16px/1.5 -apple-system,"SF Pro Text","Vazirmatn",Tahoma,sans-serif;background:var(--bg);color:var(--tx);padding-bottom:calc(150px + env(safe-area-inset-bottom))}
+.nb{position:sticky;top:0;z-index:20;background:var(--bl);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);padding:calc(env(safe-area-inset-top) + 8px) 16px 8px;border-bottom:.5px solid var(--bd);display:flex;justify-content:space-between;align-items:center}
+.nb h1{font-size:26px;margin:0;font-weight:700}.seg{display:flex;background:var(--fl);border-radius:9px;padding:2px}.seg button{border:0;background:none;color:var(--tx);padding:4px 12px;border-radius:7px;font-size:13px}.seg .on{background:var(--cd);box-shadow:0 1px 3px rgba(0,0,0,.2);font-weight:600}
+main{padding:12px}section[hidden]{display:none}
+.hero{background:linear-gradient(135deg,#0a2540,#0d6efd);color:#fff;border-radius:16px;padding:16px 18px;box-shadow:0 6px 18px rgba(13,110,253,.3)}.hero small{opacity:.8}.hero .v{font-size:38px;font-weight:700;direction:ltr;text-align:right;line-height:1.2}.hero .neg{color:#ffc9c2}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.kc{background:var(--cd);border-radius:14px;padding:10px 14px}.kc small{color:var(--mu);font-size:12px;display:block}.kc b{font-size:20px;direction:ltr;display:block;text-align:right}.neg{color:var(--da)}.pos{color:var(--ok)}
+.fc{width:100%;padding:11px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--cd);color:var(--tx);font:inherit}.fc:focus{outline:0;border-color:#86b7fe;box-shadow:0 0 0 3px rgba(13,110,253,.2)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:8px 0;scrollbar-width:none}.chips button{flex:none;border:0;background:var(--fl);color:var(--tx);border-radius:16px;padding:6px 14px;font-size:14px}.chips .on{background:var(--pr);color:#fff}
+.lg{background:var(--cd);border-radius:14px;overflow:hidden;margin:8px 0}.li{padding:11px 14px;border-bottom:.5px solid var(--bd);display:flex;justify-content:space-between;align-items:center;gap:8px}.li:last-child{border:0}.li:active{background:var(--fl)}
+.r .a{font-size:19px;font-weight:700;direction:ltr;text-align:right}.s{font-size:12px;color:var(--mu)}.t{display:flex;justify-content:space-between;align-items:center}
+.bd{display:inline-block;padding:1px 10px;border-radius:10px;font-size:12px;background:#cfe2ff;color:#084298}.bd.pay{background:#ffe5d0;color:#984c0c}.bd.rec{background:#d1e7dd;color:#0f5132}.bd.xfer{background:#cff4fc;color:#055160}.bd.short{background:#f8d7da;color:#842029}.bd.adjM,.bd.adjC{background:#e9ecef;color:#495057}
+.btn{border:0;border-radius:10px;padding:11px 16px;font:inherit;background:var(--fl);color:var(--tx)}.btn-primary{background:var(--pr);color:#fff}.btn-success{background:var(--ok);color:#fff}.btn-warning{background:var(--wa);color:#fff}.btn-danger{color:var(--da)}.btn-block{width:100%}.btn-sm{padding:5px 12px;font-size:13px}
+.tb{position:fixed;bottom:0;left:0;right:0;z-index:30;background:var(--bl);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-top:.5px solid var(--bd);display:flex;padding:6px 0 calc(6px + env(safe-area-inset-bottom))}
+.tb button{flex:1;border:0;background:none;color:var(--mu);font-size:11px;display:flex;flex-direction:column;align-items:center;gap:0}.tb i{font-style:normal;font-size:23px}.tb .on{color:var(--pr)}
+#add{position:fixed;left:16px;bottom:calc(74px + env(safe-area-inset-bottom));width:56px;height:56px;border-radius:28px;border:0;background:var(--pr);color:#fff;font-size:30px;box-shadow:0 4px 14px rgba(0,0,0,.35);z-index:25}
+dialog{border:0;padding:0;background:var(--bg);color:var(--tx);width:100%;max-width:520px;max-height:92vh;margin:auto auto 0;border-radius:20px 20px 0 0;overflow:auto}dialog::backdrop{background:rgba(0,0,0,.45)}
+dialog.c{margin:auto;border-radius:18px;width:92vw;max-width:400px}
+.sh{position:sticky;top:0;background:var(--bl);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:.5px solid var(--bd);z-index:2}.sh b{font-size:17px}.sh button{border:0;background:none;color:var(--pr);font-size:16px;padding:0}
+.bdy{padding:12px 16px calc(20px + env(safe-area-inset-bottom))}label{display:block;font-size:13px;color:var(--mu);margin:12px 4px 4px}.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fcb{background:var(--cd);border-radius:14px;padding:4px 12px 12px;margin-top:10px}.o{background:var(--fl);border-radius:10px;padding:8px 12px;direction:ltr;text-align:right;font-weight:700;min-height:40px}
+.note{background:#e7f1ff;color:#052c65;border-radius:10px;padding:10px 12px;font-size:13px;margin-top:10px}.warn{background:#fff3cd;color:#664d03;border-radius:10px;padding:10px 12px;font-size:13px;margin-top:10px}
+.toast{position:fixed;top:calc(env(safe-area-inset-top) + 10px);left:12px;right:12px;z-index:999;padding:12px 16px;border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,.3);background:#d1e7dd;color:#0f5132;display:none}.toast.er{background:#f8d7da;color:#842029}.toast.wr{background:#fff3cd;color:#664d03}
+.cal{width:100%;border-collapse:collapse;table-layout:fixed}.cal td,.cal th{text-align:center;padding:0;height:42px}.cal th{font-size:12px;color:var(--mu);height:28px}.cal td span{display:inline-block;width:36px;height:36px;line-height:36px;border-radius:18px}.cal .fr{color:#e0763a}.cal .sl{background:var(--pr);color:#fff}.cal .td span{border:2px solid var(--pr);line-height:32px}
+.ch{display:flex;justify-content:space-between;align-items:center;gap:4px}
+#lk{position:fixed;inset:0;z-index:2000;background:linear-gradient(135deg,#0a2540,#0d6efd);display:flex;align-items:center;justify-content:center;padding:20px}#lk div{background:var(--cd);border-radius:18px;padding:22px;width:100%;max-width:340px;text-align:center}#lk[hidden]{display:none}
 </style></head><body>
-<header><b>⛽ حساب سوخت کارت ۳۴۴</b><button onclick="mn.showModal()">⚙︎ منو</button></header>
-<div class="tabs"><button id="t1" class="on" onclick="tab(1)">تراکنش‌ها</button><button id="t2" onclick="tab(2)">رانندگان</button></div>
-<div id="v1"><div class="k"><div><small>مانده حساب ملی</small><b id="bm"></b></div><div><small>مانده کارت (منتقل‌نشده)</small><b id="bc"></b></div></div>
-<div class="sr"><input id="q" placeholder="جستجو (نام، توضیح، پیگیری)" oninput="draw()"><select id="f" onchange="draw()"><option value="">همه</option><option value="pay">پرداخت به راننده</option><option value="chg">شارژ کارت</option><option value="xfer">انتقال کارت←ملی</option><option value="rec">دریافتی</option></select></div>
-<div id="L"></div></div>
-<div id="v2" hidden><div class="ab"><button onclick="addD()">＋ راننده جدید</button></div><div id="DL"></div></div>
+<div id="lk" hidden><div><h2 style="margin:0 0 4px">⛽ سوخت کارت ۳۴۴</h2><p class="s">رمز برنامه را وارد کنید</p><input id="lp" type="password" inputmode="numeric" class="fc" style="text-align:center;font-size:22px" onkeydown="if(event.key=='Enter')unl()"><p id="le" class="neg s"></p><button class="btn btn-primary btn-block" onclick="unl()">ورود</button></div></div>
+<div id="ts" class="toast" onclick="this.style.display='none'"></div>
+<nav class="nb"><h1 id="ttl">تراکنش‌ها</h1><div class="seg"><button id="uR" onclick="su('R')">ریال</button><button id="uT" onclick="su('T')">تومان</button></div></nav>
+<main>
+<section id="v1"><div class="hero"><small>مانده حساب ملی (باید داشته باشم)</small><div class="v" id="bm"></div></div>
+<div class="g2"><div class="kc"><small>مانده کارت ۳۴۴ (منتقل‌نشده)</small><b id="bc"></b></div><div class="kc"><small>جمع کل</b></small><b id="bs"></b></div></div>
+<input id="q" class="fc" placeholder="🔍 جستجو (نام، توضیح، پیگیری، تاریخ)" oninput="lim=20;draw()">
+<div class="chips" id="ch"></div><div class="s" id="cnt" style="margin:0 4px 4px"></div><div class="lg" id="L"></div><div id="more"></div></section>
+<section id="v2" hidden><button class="btn btn-primary btn-block" onclick="addD()">＋ راننده جدید</button><div class="lg" id="DL"></div></section>
+<section id="v3" hidden>
+<div class="lg"><div class="li" onclick="rcd()"><span>⚖ تطبیق با موجودی واقعی بانک</span><span class="s">›</span></div><div class="li" onclick="csv()"><span>📊 خروجی اکسل (CSV)</span><span class="s">›</span></div></div>
+<div class="lg"><div class="li" onclick="ex()"><span>⬇︎ پشتیبان‌گیری (JSON)</span><span class="s">›</span></div><div class="li" onclick="im.click()"><span>⬆︎ بازیابی از پشتیبان</span><span class="s">›</span></div><div class="li" onclick="lock()"><span>🔒 رمز برنامه</span><span class="s" id="lks"></span></div></div>
+<input type="file" id="im" accept=".json" hidden onchange="ld(this)">
+<div class="note" id="inf"></div></section></main>
 <button id="add" onclick="op(0)">＋</button>
+<div class="tb"><button id="t1" class="on" onclick="tab(1)"><i>🧾</i>تراکنش‌ها</button><button id="t2" onclick="tab(2)"><i>🧑‍✈️</i>رانندگان</button><button id="t3" onclick="tab(3)"><i>🛠</i>ابزارها</button></div>
 
-<dialog id="dg"><b id="dt"></b>
-<label>نوع</label><select id="ft" onchange="sy()"><option value="pay">پرداخت به راننده</option><option value="chg">شارژ کارت (شرکت)</option><option value="xfer">انتقال کارت ← ملی</option><option value="rec">دریافتی</option></select>
-<label>تاریخ</label><input id="fd" readonly onclick="dpo()" style="cursor:pointer">
-<label id="lw">راننده</label><select id="fs" onchange="sy()"></select><input id="fw" list="dl" placeholder="نام" style="margin-top:6px"><datalist id="dl"></datalist>
-<label>مبلغ (<span class="u"></span>)</label><input id="fa" inputmode="numeric" oninput="nf(this);fee()">
-<div id="rf"><label>کارمزد (<span class="u"></span>) <span class="h" id="fh"></span></label><input id="ff" inputmode="numeric" oninput="nf(this)"></div>
-<label>شماره پیگیری</label><input id="fr" inputmode="numeric"><label>توضیح</label><textarea id="fn" rows="2"></textarea>
-<div id="rc"><label><input type="checkbox" id="fc" style="width:auto"> به حساب ملی منتقل شده</label></div>
-<div class="bt"><button class="p" onclick="sv()">ذخیره</button><button onclick="dg.close()">لغو</button><button class="d" id="fx" onclick="rm()">حذف</button></div></dialog>
+<dialog id="dg"><div class="sh"><button onclick="dg.close()">انصراف</button><b id="dt"></b><button onclick="sv()"><b>ذخیره</b></button></div><div class="bdy">
+<label>نوع</label><select id="ft" class="fc" onchange="sy()"></select>
+<div class="row2"><div><label>مبلغ (<span class="u"></span>)</label><input id="fa" class="fc" inputmode="numeric" oninput="nf(this);af();fu()"></div><div><label>تاریخ</label><input id="fd" class="fc" readonly onclick="dpo()"></div></div>
+<label id="lw">راننده / طرف حساب</label><select id="fs" class="fc" onchange="sy()"></select><input id="fw" class="fc" placeholder="نام" style="margin-top:6px">
+<label>کارمزد (<span class="u"></span>)</label><input id="ff" class="fc" inputmode="numeric" oninput="nf(this);fk2()"><div class="s" id="fh" style="margin:4px"></div>
+<div id="rk"><div class="row2"><div><label>کیلومتر خودرو</label><input id="fk" class="fc" inputmode="numeric" oninput="nf(this);fu()"></div><div><label>شماره پیگیری</label><input id="fr" class="fc" inputmode="numeric"></div></div>
+<button class="btn btn-warning btn-block" style="margin-top:12px" onclick="ft2()">🧮 محاسبه‌گر مصرف سوخت (مبلغ از روی کیلومتر)</button>
+<div class="fcb" id="fcb" hidden><div class="row2"><div><label>کیلومتر اولیه</label><input id="cg1" class="fc" inputmode="numeric" oninput="nf(this);fu()"></div><div><label>کیلومتر آخر (از «کیلومتر خودرو»)</label><div class="o" id="cg2">—</div></div></div>
+<div class="row2"><div><label>مبلغ فول اولیه (<span class="u"></span>)</label><input id="cgf" class="fc" inputmode="numeric" oninput="nf(this);fu()"></div><div><label>قیمت هر لیتر (<span class="u"></span>)</label><input id="cgp" class="fc" inputmode="numeric" oninput="nf(this);fu()"></div></div>
+<div class="row2"><div><label>مصرف (لیتر/۱۰۰km)</label><input id="cgc" class="fc" inputmode="decimal" oninput="cmf=1;fu()"></div><div><label>کارکرد (km)</label><div class="o" id="cgk">—</div></div></div>
+<div class="row2"><div><label>سوخت مصرفی (لیتر)</label><div class="o" id="cgl">—</div></div><div><label>هزینه سوخت مصرفی</label><div class="o" id="cgh">—</div></div></div>
+<div class="row2"><div><label>مبلغ واقعی فول (اختیاری)</label><input id="cga" class="fc" inputmode="numeric" oninput="nf(this);fu()"></div><div><label>اختلاف (واقعی − محاسبه)</label><div class="o" id="cgd">—</div></div></div>
+<div class="warn" id="cgw" hidden><div id="cgwt"></div><label>علت مصرف اضافه (الزامی)</label><input id="cgr" class="fc"></div>
+<label>جمع (فول اولیه + هزینه مصرف)</label><div class="o" id="cgt">—</div><button class="btn btn-success btn-block" style="margin-top:10px" onclick="fap()">⬇ درج در مبلغ</button>
+<p class="s">فرمول: ((کیلومتر آخر − اولیه) × مصرف × قیمت هر لیتر) ÷ ۱۰۰ + فول اولیه. کیلومتر آخر یعنی عدد کیلومترشمار هنگام فول‌کردن؛ بنابراین مسیر رفت‌وبرگشت خودبه‌خود در آن حساب شده است. مصرف از ماه تاریخ تعیین می‌شود (فروردین–شهریور ۱۶، مهر–اسفند ۱۴) و قابل تغییر است.</p></div></div>
+<div id="rc"><label style="display:flex;gap:8px;align-items:center;color:var(--tx)"><input type="checkbox" id="fc" style="width:20px;height:20px"> همان لحظه به حساب ملی رسید</label></div>
+<label>توضیح</label><textarea id="fn" class="fc" rows="2"></textarea>
+<button class="btn btn-danger btn-block" id="fx" style="margin-top:14px" onclick="rm()">حذف تراکنش</button></div></dialog>
 
-<dialog id="dp"><div class="ch"><button onclick="dpm(-12)">«</button><button onclick="dpm(-1)">‹</button><b id="dpt"></b><button onclick="dpm(1)">›</button><button onclick="dpm(12)">»</button></div>
-<table class="cal" id="cal"></table><div class="bt"><button onclick="dps(today())">امروز</button><button onclick="dp.close()">بستن</button></div></dialog>
+<dialog id="dp" class="c"><div class="bdy"><div class="ch"><button class="btn btn-sm" onclick="dpm(-12)">«</button><button class="btn btn-sm" onclick="dpm(-1)">‹</button><b id="dpt"></b><button class="btn btn-sm" onclick="dpm(1)">›</button><button class="btn btn-sm" onclick="dpm(12)">»</button></div>
+<table class="cal" id="cal"></table><div class="row2" style="margin-top:8px"><button class="btn" onclick="dps(today())">امروز</button><button class="btn" onclick="dp.close()">بستن</button></div></div></dialog>
 
-<dialog id="rc2"><b>تطبیق با بانک</b><p class="h">موجودی واقعی را وارد کن؛ اختلاف به‌صورت ردیف «تطبیق» ثبت می‌شود. خالی = بدون تغییر.</p>
-<label>موجودی واقعی حساب ملی (فعلی: <span id="cm"></span>)</label><input id="rm" inputmode="numeric" oninput="nf(this)">
-<label>موجودی واقعی کارت (فعلی: <span id="cc"></span>)</label><input id="rk" inputmode="numeric" oninput="nf(this)">
-<div class="bt"><button class="p" onclick="rcs()">ثبت</button><button onclick="rc2.close()">لغو</button></div></dialog>
-
-<dialog id="mn"><b>منو</b><label>واحد پول</label><select id="un" onchange="U=this.value;sv2();draw()"><option value="R">ریال</option><option value="T">تومان</option></select>
-<div class="bt"><button onclick="rcd()">⚖ تطبیق با بانک</button><button onclick="csv()">📊 خروجی اکسل</button></div>
-<div class="bt"><button onclick="ex()">⬇︎ پشتیبان‌گیری</button><button onclick="im.click()">⬆︎ بازیابی</button></div>
-<input type="file" id="im" accept=".json" hidden onchange="ld(this)"><p class="h">داده‌ها فقط روی همین گوشی ذخیره می‌شوند و جایی ارسال نمی‌شوند. گاهی پشتیبان بگیرید.</p>
-<div class="bt"><button onclick="mn.close()">بستن</button></div></dialog>
+<dialog id="rc2"><div class="sh"><button onclick="rc2.close()">انصراف</button><b>تطبیق با بانک</b><button onclick="rcs()"><b>ثبت</b></button></div><div class="bdy"><div class="note">موجودی واقعی را وارد کن؛ اختلاف به‌صورت ردیف «تطبیق» ثبت می‌شود. خالی = بدون تغییر.</div>
+<label>موجودی واقعی حساب ملی (برنامه: <span id="cm"></span>)</label><input id="rm" class="fc" inputmode="numeric" oninput="nf(this);rdf()">
+<label>مانده واقعی کارت ۳۴۴ (برنامه: <span id="cc"></span>)</label><input id="rk2" class="fc" inputmode="numeric" oninput="nf(this);rdf()"><p class="s" id="rdt"></p></div></dialog>
 <script>
-const TT={pay:'پرداخت به راننده',chg:'شارژ کارت',xfer:'انتقال کارت←ملی',rec:'دریافتی',adjM:'تطبیق ملی',adjC:'تطبیق کارت'},$=i=>document.getElementById(i);
-const MN='فروردین اردیبهشت خرداد تیر مرداد شهریور مهر آبان آذر دی بهمن اسفند'.split(' ');
-let D={tx:[],drv:[]},U='R',cur=null,dv=0;
+const TT={pay:'پرداخت به راننده',chg:'شارژ کارت (شرکت)',xfer:'انتقال کارت ← ملی',rec:'دریافتی',adjM:'تطبیق حساب ملی',adjC:'تطبیق کارت',short:'کسری سوخت'},$=i=>document.getElementById(i);
+const MN='فروردین اردیبهشت خرداد تیر مرداد شهریور مهر آبان آذر دی بهمن اسفند'.split(' '),FL=[['all','همه'],['pay','پرداخت'],['chg','شارژ'],['xfer','انتقال'],['rec','دریافتی'],['short','کسری'],['adj','تطبیق']];
+let D={tx:[],drv:[]},U='R',cur=null,fm=0,fav=0,cmf=0,FC=null,lim=20,flt='all',DLs=[];
 try{D=JSON.parse(localStorage.getItem('fuel344')||'{}');D.tx=D.tx||[];D.drv=D.drv||[];U=D.unit||'R'}catch(e){D={tx:[],drv:[]}}
-function sv2(){D.unit=U;localStorage.setItem('fuel344',JSON.stringify(D))}
+function sv2(){D.unit=U;try{localStorage.setItem('fuel344',JSON.stringify(D))}catch(e){msg('ذخیره‌سازی ممکن نشد: '+e.message,'er')}}
+function msg(t,k){const e=$('ts');e.textContent=t;e.className='toast '+(k||'');e.style.display='block';clearTimeout(msg.t);msg.t=setTimeout(()=>e.style.display='none',3800)}
 const nd=s=>String(s).replace(/[۰-۹]/g,c=>c.charCodeAt(0)-1776).replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632);
-const num=s=>+nd(s).replace(/[^\d]/g,'')||0,toU=n=>U=='T'?n/10:n,frU=v=>Math.round(U=='T'?v*10:v),C=n=>(Math.round(toU(n)*10)/10).toLocaleString('en-US'),pad=n=>('0'+n).slice(-2);
-const nf=el=>{const v=num(el.value);el.value=v?v.toLocaleString('en-US'):''};
+function num(s){s=nd(s);const n=+s.replace(/[^\d]/g,'')||0;return /^\s*[-−]/.test(s)?-n:n}
+const toU=n=>U=='T'?n/10:n,frU=v=>Math.round(U=='T'?v*10:v),C=n=>(Math.round(toU(n||0)*10)/10).toLocaleString('en-US'),F=n=>n?Math.round(toU(n)).toLocaleString('en-US'):'';
+const nf=el=>{const s=nd(el.value),n=num(s);el.value=n?n.toLocaleString('en-US'):(/^\s*[-−]/.test(s)?'-':'')};
 const ds=d=>{d=String(d);return d.slice(0,4)+'/'+d.slice(4,6)+'/'+d.slice(6)},esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const PF=new Intl.DateTimeFormat('en-u-ca-persian-nu-latn',{year:'numeric',month:'numeric',day:'numeric',timeZone:'UTC'});
 function g2j(t){const p={};PF.formatToParts(t).forEach(x=>p[x.type]=+x.value);return[p.year,p.month,p.day]}
@@ -77,48 +95,76 @@ function today(){const n=new Date(),[a,b,c]=g2j(Date.UTC(n.getFullYear(),n.getMo
 let dpY,dpM,dpV;
 function dpo(){dpV=num($('fd').value);dpY=~~(dpV/1e4);dpM=~~(dpV/100)%100;dpr();dp.showModal()}
 function dpm(n){let k=dpY*12+dpM-1+n;dpY=~~(k/12);dpM=k%12+1;dpr()}
-function dps(d){dpV=d;$('fd').value=ds(d);dp.close()}
+function dps(d){dpV=d;$('fd').value=ds(d);dp.close();fu(1)}
 function dpr(){$('dpt').textContent=MN[dpM-1]+' '+dpY;const w=(j2g(dpY,dpM,1).getUTCDay()+1)%7,L=mlen(dpY,dpM),T=today();let h='<tr>'+'ش ی د س چ پ ج'.split(' ').map((x,i)=>`<th class="${i==6?'fr':''}">${x}</th>`).join('')+'</tr><tr>';
 for(let i=0;i<w;i++)h+='<td></td>';for(let d=1;d<=L;d++){const v=dpY*1e4+dpM*100+d,c=((w+d-1)%7==6?'fr ':'')+(v==T?'td ':'')+(v==dpV?'sl':'');h+=`<td class="${c}"><span class="${c}" onclick="dps(${v})">${d}</span></td>`;if((w+d)%7==0&&d<L)h+='</tr><tr>'}$('cal').innerHTML=h+'</tr>'}
 function eff(e){const a=e.a||0,f=e.f||0;switch(e.t){case'adjM':return[a,0];case'adjC':return[0,a];case'pay':return[-(a+f),0];case'rec':return[a-f,0];case'chg':return e.done?[a-f,0]:[0,a];case'xfer':return[a-f,-a]}return[0,0]}
-const bal=()=>D.tx.reduce((s,e)=>{const x=eff(e);return[s[0]+x[0],s[1]+x[1]]},[0,0]);
+const bal=()=>D.tx.reduce((s,e)=>{const x=eff(e);return[s[0]+x[0],s[1]+x[1]]},[0,0]),srt=()=>[...D.tx].sort((x,y)=>y.d-x.d||y.id-x.id);
 const drvs=()=>[...new Set([...D.drv,...D.tx.filter(e=>e.t=='pay'&&e.w).map(e=>e.w)])].sort((a,b)=>a.localeCompare(b,'fa'));
-function tab(n){dv=n;$('v1').hidden=n!=1;$('v2').hidden=n!=2;$('t1').className=n==1?'on':'';$('t2').className=n==2?'on':'';draw()}
-function draw(){const[m,c]=bal(),fl=$('f').value,q=nd($('q').value).trim().toLowerCase();let h='';
-$('bm').textContent=C(m);$('bc').textContent=C(c);$('bm').className=m<0?'neg':'';$('bc').className=c<0?'neg':'';
-[...D.tx].sort((x,y)=>y.d-x.d||y.id-x.id).filter(e=>(!fl||e.t==fl)&&(!q||(e.w+' '+e.n+' '+e.r+' '+C(e.a)).toLowerCase().includes(q))).forEach(e=>{const x=eff(e);h+=`<div class="r" onclick="op(${e.id})"><div class="t"><span>${ds(e.d)}</span><span class="c ${e.t}">${TT[e.t]}${e.t=='chg'&&!e.done?' (منتقل‌نشده)':''}</span></div><div class="a">${e.t.startsWith('adj')?'':C(e.a)}</div><div>${esc(e.w||'')}</div><div class="e">ملی: ${C(x[0])} | کارت: ${C(x[1])}${e.f?' | کارمزد: '+C(e.f):''}${e.n?'<br>'+esc(e.n):''}</div></div>`});
-$('L').innerHTML=h||'<p class="h" style="text-align:center">تراکنشی نیست.</p>';
-document.querySelectorAll('.u').forEach(u=>u.textContent=U=='T'?'تومان':'ریال');$('un').value=U;
-const N=drvs();$('dl').innerHTML=[...new Set([...N,...D.tx.map(e=>e.w).filter(Boolean)])].map(w=>`<option value="${esc(w)}">`).join('');
-let g='';N.forEach(n=>{const p=D.tx.filter(e=>e.t=='pay'&&e.w==n),s=p.reduce((a,e)=>a+e.a,0),l=Math.max(0,...p.map(e=>e.d));g+=`<div class="r" onclick="gd('${esc(n).replace(/'/g,"\\'")}')"><div class="t"><b style="color:var(--tx);font-size:16px">${esc(n)}</b>${p.length?'':`<span onclick="event.stopPropagation();rmD('${esc(n).replace(/'/g,"\\'")}')">✕ حذف</span>`}</div><div class="a">${C(s)}</div><div class="e">${p.length} پرداخت${l?' — آخرین: '+ds(l):''}</div></div>`});
-$('DL').innerHTML=g||'<p class="h" style="text-align:center">راننده‌ای نیست.</p>'}
-function gd(n){$('q').value=n;$('f').value='pay';tab(1)}
+const sg=n=>`<span class="${n<0?'neg':''}">${C(n)}</span>`;
+function tab(n){['v1','v2','v3'].forEach((v,i)=>{$(v).hidden=i+1!=n;$('t'+(i+1)).className=n==i+1?'on':''});$('add').style.display=n==1?'':'none';$('ttl').textContent=['تراکنش‌ها','رانندگان','ابزارها'][n-1];scrollTo(0,0)}
+function su(u){U=u;sv2();draw()}
+function draw(){const[m,c]=bal(),q=nd($('q').value).trim();let h='',L=srt().filter(e=>(flt=='all'||e.t==flt||(flt=='adj'&&e.t.startsWith('adj')))&&(!q||(e.w+e.n+e.r+ds(e.d)).includes(q)));
+$('bm').innerHTML=sg(m);$('bc').innerHTML=sg(c);$('bs').innerHTML=sg(m+c);$('uR').className=U=='R'?'on':'';$('uT').className=U=='T'?'on':'';
+$('ch').innerHTML=FL.map(f=>`<button class="${flt==f[0]?'on':''}" onclick="flt='${f[0]}';lim=20;draw()">${f[1]}</button>`).join('');$('cnt').textContent=L.length+' ردیف';
+L.slice(0,lim).forEach(e=>{const x=eff(e);h+=`<div class="li r" onclick="op(${e.id})"><div style="flex:1"><div class="t"><span class="s">${ds(e.d)}</span><span class="bd ${e.t}">${TT[e.t]}${e.t=='chg'&&!e.done?' (منتقل‌نشده)':''}</span></div><div class="a">${e.t.startsWith('adj')?'':C(e.a)}</div><div>${esc(e.w)}</div><div class="s">ملی: <span class="${x[0]<0?'neg':x[0]>0?'pos':''}">${C(x[0])}</span> | کارت: <span class="${x[1]<0?'neg':x[1]>0?'pos':''}">${C(x[1])}</span>${e.f?' | کارمزد: '+C(e.f):''}${e.k?' | km: '+e.k.toLocaleString('en-US'):''}</div>${e.n||e.r?`<div class="s">${esc(e.n)}${e.r?' #'+esc(e.r):''}</div>`:''}</div></div>`});
+$('L').innerHTML=h||'<div class="li s">تراکنشی نیست. با ＋ ثبت کن.</div>';$('more').innerHTML=L.length>lim?`<button class="btn btn-primary btn-block" onclick="lim+=20;draw()">▼ ${L.length-lim} تراکنش دیگر</button>`:'';
+document.querySelectorAll('.u').forEach(u=>u.textContent=U=='T'?'تومان':'ریال');
+DLs=drvs().map(n=>{const p=D.tx.filter(e=>e.t=='pay'&&e.w==n);return{n,c:p.length,s:p.reduce((a,e)=>a+e.a,0),l:Math.max(0,...p.map(e=>e.d))}}).sort((a,b)=>b.s-a.s);
+$('DL').innerHTML=DLs.map((d,i)=>`<div class="li" onclick="gd(${i})"><div><b>${esc(d.n)}</b><div class="s">${d.c} پرداخت${d.l?' — آخرین: '+ds(d.l):''}</div><div class="a" style="font-weight:700;direction:ltr;text-align:right">${C(d.s)}</div></div><div><button class="btn btn-sm" onclick="event.stopPropagation();re(${i})">✎ نام</button>${d.c?'':` <button class="btn btn-sm btn-danger" onclick="event.stopPropagation();rmD(${i})">✕</button>`}</div></div>`).join('')||'<div class="li s">هنوز راننده‌ای نیست.</div>';
+$('inf').innerHTML=`نسخه ۱۳ • ${D.tx.length} تراکنش • داده‌ها فقط در حافظه‌ی همین گوشی است.<br>گاهی «پشتیبان‌گیری» کنید.`;$('lks').textContent=localStorage.getItem('f344lk')?'روشن':'خاموش'}
+function gd(i){$('q').value=DLs[i].n;flt='pay';tab(1);draw()}
 function addD(){const n=(prompt('نام راننده:')||'').trim();if(n&&!drvs().includes(n)){D.drv.push(n);sv2();draw()}}
-function rmD(n){if(confirm('راننده «'+n+'» حذف شود؟')){D.drv=D.drv.filter(x=>x!=n);sv2();draw()}}
-function fs(sel){$('fs').innerHTML=drvs().map(n=>`<option>${esc(n)}</option>`).join('')+'<option value="__new">＋ راننده جدید…</option>';$('fs').value=sel}
-function sy(){const t=$('ft').value,p=t=='pay',nw=$('fs').value=='__new';$('rf').style.display=(p||t=='xfer'||t=='rec')?'':'none';$('rc').style.display=t=='chg'?'':'none';$('lw').textContent=t=='rec'?'پرداخت‌کننده':'راننده / طرف حساب';
-$('fs').style.display=p?'':'none';$('fw').style.display=(!p||nw)?'':'none';fee()}
-function fee(){const t=$('ft').value,A=frU(num($('fa').value));if(cur&&cur.id||!(t=='pay'||t=='xfer')){$('fh').textContent='';return}
-$('ff').value=A?Math.round(toU(11000+3500*Math.max(0,Math.floor(A/1e7)-1))).toLocaleString('en-US'):'';$('fh').textContent=A?'(خودکار، قابل تغییر)':''}
-function op(id){cur=id?D.tx.find(e=>e.id==id):{id:0,t:'pay',d:today(),a:0,f:0,w:'',r:'',n:'',done:0};
-if(cur.t.startsWith('adj')){if(confirm('ردیف تطبیق حذف شود؟')){D.tx=D.tx.filter(e=>e.id!=id);sv2();draw()}return}
-$('dt').textContent=id?'ویرایش تراکنش':'تراکنش جدید';$('ft').value=cur.t;$('fd').value=ds(cur.d);fs(drvs().includes(cur.w)?cur.w:(cur.w?'__new':(drvs()[0]||'__new')));$('fw').value=drvs().includes(cur.w)&&cur.t=='pay'?'':cur.w||'';
-if(cur.t!='pay')$('fw').value=cur.w||'';$('fa').value=cur.a?Math.round(toU(cur.a)).toLocaleString('en-US'):'';$('ff').value=cur.f?Math.round(toU(cur.f)).toLocaleString('en-US'):'';
-$('fr').value=cur.r||'';$('fn').value=cur.n||'';$('fc').checked=!!cur.done;$('fx').style.display=id?'':'none';sy();dg.showModal()}
-function sv(){const t=$('ft').value,d=num($('fd').value),a=frU(num($('fa').value)),w=(t=='pay'&&$('fs').value!='__new'?$('fs').value:$('fw').value).trim(),r=nd($('fr').value).trim();
-if(!a){alert('مبلغ را وارد کنید.');return}if(t=='pay'&&!w){alert('راننده را مشخص کنید.');return}
-if(r&&D.tx.some(e=>e.r==r&&e.id!=cur.id)&&!confirm('این شماره پیگیری قبلاً ثبت شده. ادامه می‌دهی؟'))return;
-const o={id:cur.id||(Math.max(0,...D.tx.map(e=>e.id))+1),t,d,a,f:t=='chg'?0:frU(num($('ff').value)),w,k:cur.k||null,r,n:$('fn').value.trim(),done:t=='chg'&&$('fc').checked?1:0};
-const i=D.tx.findIndex(e=>e.id==o.id);i<0?D.tx.push(o):D.tx[i]=o;sv2();dg.close();draw()}
+function rmD(i){if(confirm('راننده «'+DLs[i].n+'» حذف شود؟')){D.drv=D.drv.filter(x=>x!=DLs[i].n);sv2();draw()}}
+function re(i){const o=DLs[i].n,n=(prompt('نام جدید (نام در همه‌ی تراکنش‌های این راننده عوض می‌شود؛ اگر با راننده‌ی دیگری یکی باشد ادغام می‌شوند):',o)||'').trim();if(!n||n==o)return;if(drvs().includes(n)&&!confirm('راننده‌ای با این نام هست؛ ادغام شوند؟'))return;
+D.tx.forEach(e=>{if(e.w==o)e.w=n});D.drv=[...new Set(D.drv.map(x=>x==o?n:x))];sv2();draw();msg('نام عوض شد.')}
+function fsl(sel){$('fs').innerHTML=drvs().map(n=>`<option>${esc(n)}</option>`).join('')+'<option value="__new">＋ راننده جدید…</option>';$('fs').value=sel}
+function sy(){const t=$('ft').value,p=t=='pay',nw=$('fs').value=='__new';$('rk').hidden=!p;$('rc').hidden=t!='chg';$('lw').textContent=t=='rec'?'پرداخت‌کننده':'راننده / طرف حساب';$('fs').hidden=!p;$('fw').hidden=p&&!nw;$('fa').inputMode=t.startsWith('adj')?'text':'numeric';af()}
+function fe(t,a){return(t=='pay'||t=='xfer')&&a?11000+3500*Math.max(0,Math.floor(Math.abs(a)/1e7)-1):0}
+function af(force){const t=$('ft').value,a=frU(Math.abs(num($('fa').value))),v=fe(t,a);$('fh').textContent=(t=='pay'||t=='xfer')?(a?'کارمزد طبق جدول کارت‌به‌کارت: '+C(v)+' (قابل تغییر)':'با وارد کردن مبلغ، کارمزد خودکار محاسبه می‌شود'):'';if(fm&&!force)return;fm=0;fav=v;$('ff').value=F(v)}
+function fk2(){fm=frU(Math.abs(num($('ff').value)))!==fav?1:0}
+const rate=d=>(~~(d/100)%100)<=6?16:14;
+function pk(){let d=num($('fd').value)||today();for(const e of srt()){if(e.t!='pay'||!e.k||e.id==cur.id)continue;if(e.d<d||(e.d==d&&(!cur.id||e.id<cur.id)))return e.k}return 0}
+function ft2(){const b=$('fcb');b.hidden=!b.hidden;if(b.hidden){FC=null;return}if(!$('cg1').value){const p=pk();if(p)$('cg1').value=p.toLocaleString('en-US')}if(!$('cgp').value)$('cgp').value=F(D.ppl||100000);if(!$('cga').value&&$('fa').value)$('cga').value=$('fa').value;cmf=0;fu(1)}
+function fu(dc){if($('fcb').hidden)return;if(dc&&!cmf)$('cgc').value=rate(num($('fd').value)||today());
+const k1=num($('cg1').value),k2=num($('fk').value),c=+nd($('cgc').value)||0,p=frU(num($('cgp').value)),f0=frU(num($('cgf').value)),a=frU(num($('cga').value)),o=(i,v)=>$(i).innerHTML=v;
+$('cg2').textContent=k2?k2.toLocaleString('en-US'):'—';FC=null;$('cgw').hidden=true;o('cgd','—');
+if(!(k1>0&&k2>0)){['cgk','cgl','cgh','cgt'].forEach(i=>o(i,'—'));return}
+if(k2<k1){o('cgk','<span class="neg">کیلومتر آخر کمتر از اولیه</span>');['cgl','cgh','cgt'].forEach(i=>o(i,'—'));return}
+const km=k2-k1,l=km*c/100,h=Math.round(l*p);FC={k1,k2,km,c,p,l,h,t:f0+h,act:a};FC.def=a>0&&a>FC.t?a-FC.t:0;
+o('cgd',a>0?sg(a-FC.t)+' '+(U=='T'?'تومان':'ریال'):'—');o('cgk',km.toLocaleString('en-US'));o('cgl',String(Math.round(l*100)/100));o('cgh',C(h));o('cgt',sg(f0+h));
+if(FC.def){const nm=($('fs').value=='__new'?$('fw').value:$('fs').value).trim(),pv=D.tx.filter(e=>e.t=='short'&&e.w==nm).reduce((s,e)=>s+e.a,0);
+$('cgwt').innerHTML='⚠ محاسبه‌گر <b>'+C(FC.t)+'</b> حساب کرد ولی مبلغ واقعی <b>'+C(FC.act)+'</b> است؛ یعنی بیش از مصرف استاندارد ('+c+' لیتر/۱۰۰km) سوخت سوخته'+(p>0?' (حدود <b>'+Math.round(FC.def/p*10)/10+'</b> لیتر اضافه)':'')+'. کسری: <b>'+C(FC.def)+'</b>'+(pv?' | کسری‌های قبلی این راننده: <b>'+C(pv)+'</b>':'')+'. هنگام ذخیره به‌عنوان «کسری سوخت» ثبت می‌شود.';$('cgw').hidden=false}}
+function fap(){fu();if(!FC){msg('کیلومتر اولیه و کیلومتر آخر را درست وارد کن.','wr');return}if(FC.t<=0){msg('جمع محاسبه‌شده صفر یا منفی است.','wr');return}
+$('fa').value=F(FC.t);af();if(!$('fn').value.trim())$('fn').value='محاسبه سوخت: '+FC.k1+' تا '+FC.k2+' ('+FC.km+' km) × '+FC.c+' ل/۱۰۰km';D.ppl=FC.p;sv2();
+msg(FC.def?'مبلغ درج شد؛ علت مصرف اضافه را بنویس.':'مبلغ درج شد؛ هنوز ذخیره نشده.',FC.def?'wr':'')}
+function op(id){cur=id?{...D.tx.find(e=>e.id==id)}:{id:0,t:'pay',d:today(),a:0,f:0,w:'',k:0,r:'',n:'',done:0};fm=id?1:0;fav=0;cmf=0;FC=null;
+$('ft').innerHTML=Object.keys(TT).map(t=>`<option value="${t}">${TT[t]}</option>`).join('');$('ft').value=cur.t;$('dt').textContent=id?'ویرایش':'تراکنش جدید';$('fd').value=ds(cur.d);
+const ok=drvs().includes(cur.w);fsl(ok?cur.w:(cur.w?'__new':(drvs()[0]||'__new')));$('fw').value=cur.t=='pay'&&ok?'':cur.w;$('fa').value=cur.a?cur.a<0?'-'+F(-cur.a):F(cur.a):'';$('ff').value=F(cur.f);$('fk').value=cur.k?cur.k.toLocaleString('en-US'):'';
+$('fr').value=cur.r||'';$('fn').value=cur.n||'';$('fc').checked=!!cur.done;$('fx').hidden=!id;['cg1','cgf','cgp','cgc','cga','cgr'].forEach(i=>$(i).value='');$('fcb').hidden=true;sy();if(!id)af(1);dg.showModal()}
+function sv(){fu();const t=$('ft').value,adj=t.startsWith('adj');let a=frU(num($('fa').value));if(!adj)a=Math.abs(a);const d=num($('fd').value),p=t=='pay',w=(p&&$('fs').value!='__new'?$('fs').value:$('fw').value).trim(),r=nd($('fr').value).trim();
+if(!a&&t!='xfer'){msg('مبلغ را وارد کن.','wr');return}if(p&&!w){msg('راننده را مشخص کن.','wr');return}
+if(r&&p&&D.tx.some(e=>e.r==r&&e.id!=cur.id)&&!confirm('این شماره پیگیری قبلاً ثبت شده. ادامه؟'))return;
+const sf=p&&!cur.id&&FC&&FC.def>0?FC:null;let rs='';if(sf){rs=$('cgr').value.trim();if(!rs){msg('علت مصرف اضافه را بنویس.','wr');$('cgr').focus();return}}
+const o={id:cur.id||(Math.max(0,...D.tx.map(e=>e.id))+1),t,a,f:frU(Math.abs(num($('ff').value))),d,w,k:p?num($('fk').value):0,r,n:$('fn').value.trim(),done:t=='chg'&&$('fc').checked?1:0};
+const i=D.tx.findIndex(e=>e.id==o.id);i<0?D.tx.push(o):D.tx[i]=o;
+if(sf)D.tx.push({id:o.id+1,t:'short',d,a:sf.def,f:0,w,k:0,r:'',n:'کسری سوخت: '+rs+' (محاسبه '+C(sf.t)+' / واقعی '+C(sf.act)+')',done:0});
+sv2();dg.close();draw();msg(sf?'ذخیره شد؛ کسری سوخت هم ثبت شد.':'ذخیره شد.')}
 function rm(){if(confirm('این تراکنش حذف شود؟')){D.tx=D.tx.filter(e=>e.id!=cur.id);sv2();dg.close();draw()}}
-function rcd(){const[m,c]=bal();mn.close();$('cm').textContent=C(m);$('cc').textContent=C(c);$('rm').value=$('rk').value='';rc2.showModal()}
-function rcs(){const[m,c]=bal(),id=Math.max(0,...D.tx.map(e=>e.id));let n=0;[[$('rm'),m,'adjM'],[$('rk'),c,'adjC']].forEach(([el,cu,t])=>{if(!el.value)return;const df=frU(num(el.value))-cu;if(df){D.tx.push({id:id+ ++n,d:today(),t,a:df,f:0,w:'',k:null,r:'',n:'تطبیق با موجودی واقعی',done:0})}});sv2();rc2.close();draw()}
+function rcd(){const[m,c]=bal();$('cm').textContent=C(m);$('cc').textContent=C(c);$('rm').value=$('rk2').value='';$('rdt').textContent='';rc2.showModal()}
+function rdf(){const[m,c]=bal(),o=[];if($('rm').value)o.push('اختلاف ملی: '+C(frU(num($('rm').value))-m));if($('rk2').value)o.push('اختلاف کارت: '+C(frU(num($('rk2').value))-c));$('rdt').textContent=o.join(' | ')}
+function rcs(){const[m,c]=bal();let id=Math.max(0,...D.tx.map(e=>e.id));[[$('rm'),m,'adjM'],[$('rk2'),c,'adjC']].forEach(([el,cu,t])=>{if(!el.value)return;const df=frU(num(el.value))-cu;if(df)D.tx.push({id:++id,d:today(),t,a:df,f:0,w:'',k:0,r:'',n:'تطبیق با موجودی واقعی',done:0})});sv2();rc2.close();draw();msg('تطبیق ثبت شد.')}
 function share(b,name,type){const f=new File([b],name,{type});if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f]}).catch(()=>{});else{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;a.click()}}
-function ex(){share(new Blob([JSON.stringify({app:'fuel344',unit:U,tx:D.tx,drv:D.drv})]),'fuel344-backup-'+today()+'.json','application/json')}
-function csv(){const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"',L=[['ردیف','تاریخ','نوع','طرف حساب','مبلغ','کارمزد','اثر روی ملی','اثر روی کارت','پیگیری','توضیح']];
-[...D.tx].sort((x,y)=>x.d-y.d||x.id-y.id).forEach(e=>{const x=eff(e);L.push([e.id,ds(e.d),TT[e.t],e.w,toU(e.a),toU(e.f),toU(x[0]),toU(x[1]),e.r,e.n])});
+function ex(){share(new Blob([JSON.stringify({app:'fuel344',unit:U,ppl:D.ppl,tx:D.tx,drv:D.drv})]),'fuel344-backup-'+today()+'.json','application/json')}
+function csv(){const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"',L=[['ردیف','تاریخ','نوع','طرف حساب','مبلغ','کارمزد','اثر روی ملی','اثر روی کارت','کیلومتر','پیگیری','توضیح']];
+[...D.tx].sort((x,y)=>x.d-y.d||x.id-y.id).forEach(e=>{const x=eff(e);L.push([e.id,ds(e.d),TT[e.t]+(e.t=='chg'&&!e.done?' (منتقل‌نشده)':''),e.w,toU(e.a),toU(e.f),toU(x[0]),toU(x[1]),e.k||'',e.r,e.n])});
 share(new Blob(['\ufeff'+L.map(r=>r.map(q).join(',')).join('\r\n')],{type:'text/csv'}),'fuel344-'+today()+'.csv','text/csv')}
-function ld(i){const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result);if(!Array.isArray(j.tx))throw 0;if(!confirm(j.tx.length+' تراکنش جایگزین داده‌های فعلی شود؟'))return;D={tx:j.tx,drv:j.drv||[],unit:j.unit||U};U=D.unit;sv2();mn.close();draw()}catch(e){alert('فایل معتبر نیست.')}i.value=''};r.readAsText(i.files[0])}
+function ld(i){const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result);if(!Array.isArray(j.tx))throw 0;if(!confirm(j.tx.length+' تراکنش جایگزین داده‌های فعلی شود؟'))return;D={tx:j.tx,drv:j.drv||[],ppl:j.ppl,unit:j.unit||U};U=D.unit;sv2();draw();tab(1);msg('بازیابی شد.')}catch(e){msg('فایل معتبر نیست.','er')}i.value=''};r.readAsText(i.files[0])}
+async function hs(p){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('f344'+p));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+async function lock(){const p=prompt(localStorage.getItem('f344lk')?'رمز جدید (خالی = حذف رمز):':'رمز عددی برنامه را تعیین کن:');if(p===null)return;if(!p){localStorage.removeItem('f344lk');draw();msg('رمز حذف شد.');return}localStorage.setItem('f344lk',await hs(nd(p)));draw();msg('رمز فعال شد.')}
+async function unl(){if(await hs(nd($('lp').value))==localStorage.getItem('f344lk')){$('lk').hidden=true;$('lp').value='';$('le').textContent=''}else $('le').textContent='رمز اشتباه است'}
+let hid=0;document.addEventListener('visibilitychange',()=>{if(document.hidden)hid=Date.now();else if(hid&&Date.now()-hid>6e4&&localStorage.getItem('f344lk')){$('lk').hidden=false}});
+if(localStorage.getItem('f344lk'))$('lk').hidden=false;
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
 draw();
